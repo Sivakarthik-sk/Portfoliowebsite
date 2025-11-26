@@ -1,0 +1,147 @@
+"Build a world-class, futuristic, fully 3D portfolio website for Sivakarthik B. The site must be premium, high-performance, ultra-modern and visually stunning with immersive 3D scenes and smooth interactions. Priorities: performance, accessibility, responsiveness, and pixel-perfect visuals.
+
+Visual & Animation Requirements
+
+Make the site 3D-first: hero and major sections should be actual 3D canvases (WebGL/Three.js or equivalent).
+
+Every scroll should drive a 3D animation or camera move (scroll → timeline-driven 3D camera and object animations). Use ScrollTrigger-style timeline sequencing so each section feels like a chapter.
+
+Mouse-driven world-class interactions: mouse-parallax, pointer-proximity reactions, and subtle physics (e.g., objects react to cursor with depth, tilt, and bloom). Include an advanced, smooth, animated custom cursor with trailing particles or light streak.
+
+Use layered parallax, depth of field blur (subtle), bloom/glow, soft shadows, and animated HDR-style lighting for premium feel.
+
+Include micro-interactions and particle systems that respond to hover, click, and scroll.
+
+Provide graceful fallbacks to 2D/animated SVG for low-power devices and ARIA-friendly alternatives.
+
+Animated Profile & Branding
+
+Create an animated 3D profile avatar (stylized, tech/futuristic, semi-realistic or isometric) as the hero focal point. The avatar should have subtle idle animations (breathing, head tilt) and react to mouse movement. Provide a PNG/WebP fallback and an Lottie- or GLB-export for light use.
+
+Tagline: “Full-Stack Developer | AI & ML Specialist | Competitive Programmer”
+
+Logo: minimal 3D monogram (S or SB) with animated reveal.
+
+Sections & 3D Experiences
+
+Hero (3D Scene)
+
+Full-screen WebGL scene with animated 3D avatar, floating tech shapes, and scroll-driven camera zoom-out. CTA buttons: View Projects / Contact — animate into scene on arrival.
+
+About (3D timeline)
+
+Scroll transitions the camera along a 3D timeline showcasing milestones. Use floating cards that rotate into view, with readable text overlays.
+
+Skills (Interactive 3D Grid)
+
+Animated 3D cards or orbiting skill spheres that expand on hover to show details, proficiency bars (animated) and small code snippets or live demos.
+
+Projects (3D showroom)
+
+Present projects in a 3D showroom/gallery. Each project is an interactive panel or mini-scene; clicking opens a smooth modal with a detailed case study, tech stack, demo GIF or live frame, GitHub link, and downloadable PDF. Ensure keyboard navigation for accessibility.
+
+Competitions & Hackathons (3D Trophy Shelf / Stage)
+
+Visual shelf/stage with 3D trophies or badges: Buildathon, ICSRF 2025, GPT-OSS Hackathon, IEEE conference submissions/presentations, university ML competitions, and others. Each badge expands into a popover with event details, role, and outcomes. Highlight ML/AI-focused entries.
+
+Publications & Talks (if any - IEEE)
+
+If there are IEEE papers/presentations, show animated paper cards linking to abstracts or slides.
+
+Contact (Interactive Map / Node Graph)
+
+Animated node graph connecting contact methods. Email and GitHub nodes animate on hover; a contact form uses animated micro-interactions and validated inputs.
+
+Footer
+
+3D wave/footer bar, animated copyright, “Back to Top” with smooth camera reset.
+
+Projects — add/expand these (show prominently)
+
+Earthquake Prediction System — JavaFX + USGS API + prediction UI (showcase visuals & code).
+
+Animated HTML Form — validation, sound effects, light/dark, scroll & cursor FX.
+
+Full-Stack Blog Platform — sign-up/login, CRUD blogs, profile section, publish flow.
+
+OLabs AI Enhancements — AI-driven features for virtual labs (hackathon project).
+
+GPT-OSS Hackathon Projects — agent/local models, robotics/automation demos.
+
+ICSRF 2025 Social Hackathon — social impact ML solution.
+
+Buildathon Projects — hackathon builds with sprint deliverables and demos.
+
+IEEE Conference Submission — ML/AI-focused paper or poster (add title & abstract if available).
+
+Additional ML/AI mini-projects: image classification demo, NLP sentiment analysis, recommendation prototype, time-series forecasting demo.
+
+Competitive programming: list notable contests & ranks (if available).
+
+Contact & Profiles
+
+Email: sivakarthikbtech@gmail.com
+
+GitHub: https://github.com/sivakarthik-sk
+
+(Optionally include LinkedIn — ask user if they want it added)
+
+UX & Accessibility
+
+Responsive across devices; mobile shows optimized 3D or 2D fallback.
+
+Keyboard accessible modals and navigation.
+
+Use semantic HTML, ARIA roles, and readable contrast ratios.
+
+Lazy-load heavy 3D assets; use compressed GLTF/GLB and LODs.
+
+Provide a performance toggle (“Reduced Motion / Low Graphics” switch).
+
+Tech Stack Recommendations (for the builder)
+
+WebGL / Three.js or Babylon.js for 3D scenes.
+
+GSAP + ScrollTrigger (or Locomotive + custom timeline) for scroll-driven animations.
+
+React/Next.js for app shell (SSR for SEO) or static export with hydration.
+
+Use GLTF/GLB for 3D models; Lottie for vector micro-animations.
+
+Use CDN-hosted assets, optimized images (WebP/AVIF), and vite/webpack for bundling.
+
+Accessibility-first: semantic markup + ARIA.
+
+Performance & Delivery
+
+Clean, modular code with comments.
+
+Exportable assets: GLB/Lottie, optimized images, and a zip of site files.
+
+Include a short README describing how to edit content, replace 3D models, and how to toggle reduced-motion mode.
+
+Tone & Copy Style
+
+Confident, technical, concise. Use short punchy headlines and brief project summaries. Provide full case-study content for 3–4 major projects.
+
+Final Output Required
+
+Fully responsive production-ready site (HTML/CSS/JS or React/Next repo).
+
+Export of the 3D avatar (GLB + PNG fallback).
+
+Live demo link or deploy-ready bundle.
+
+Optionally: a one-page PDF portfolio export with screenshots and short summaries.
+
+End of brief."
+
+✅ Notes I included for you
+
+Explicit 3D + scroll-driven camera instructions.
+
+World-class mouse interactions and custom cursor.
+
+Expanded projects and hackathons: Buildathon, IEEE conference, ICSRF, GPT-OSS, ML/AI focus.
+
+Email and GitHub preserved.
