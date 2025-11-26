@@ -6,6 +6,8 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Mail, Github, Linkedin, Send, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 const contactMethods = [
   {
@@ -65,7 +67,6 @@ function ParticleField() {
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const { toast } = useToast();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -77,21 +78,30 @@ export default function ContactSection() {
 
   const backgroundY = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
 
+  const contactMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const response = await apiRequest('POST', '/api/contact', data);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: 'Message sent!',
+        description: 'Thank you for reaching out. I\'ll get back to you soon.',
+      });
+      setFormData({ name: '', email: '', message: '' });
+    },
+    onError: () => {
+      toast({
+        title: 'Error',
+        description: 'Failed to send message. Please try again.',
+        variant: 'destructive',
+      });
+    },
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    //todo: remove mock functionality - connect to backend API
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    console.log('Form submitted:', formData);
-    toast({
-      title: 'Message sent!',
-      description: 'Thank you for reaching out. I\'ll get back to you soon.',
-    });
-    
-    setFormData({ name: '', email: '', message: '' });
-    setIsSubmitting(false);
+    contactMutation.mutate(formData);
   };
 
   return (
@@ -233,6 +243,7 @@ export default function ContactSection() {
                       placeholder={field.placeholder}
                       data-testid={`input-${field.id}`}
                       className="glass-morphism transition-all duration-300"
+                      disabled={contactMutation.isPending}
                     />
                   </motion.div>
                 ))}
@@ -255,6 +266,7 @@ export default function ContactSection() {
                     rows={6}
                     data-testid="textarea-message"
                     className="glass-morphism resize-none transition-all duration-300"
+                    disabled={contactMutation.isPending}
                   />
                 </motion.div>
 
@@ -266,7 +278,7 @@ export default function ContactSection() {
                     type="submit"
                     size="lg"
                     className="w-full neon-border relative overflow-hidden group"
-                    disabled={isSubmitting}
+                    disabled={contactMutation.isPending}
                     data-testid="button-submit"
                   >
                     <motion.span
@@ -275,7 +287,7 @@ export default function ContactSection() {
                       transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
                     />
                     <span className="relative z-10 flex items-center justify-center">
-                      {isSubmitting ? (
+                      {contactMutation.isPending ? (
                         <motion.span
                           animate={{ rotate: 360 }}
                           transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
